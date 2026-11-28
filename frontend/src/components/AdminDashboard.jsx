@@ -706,7 +706,7 @@ export default function AdminDashboard({ onClose, onLocateUser, lang = 'km', t }
                         <td className="py-3 px-3 sm:px-4">
                           <div className="flex items-center gap-2">
                             <span className="font-mono font-bold text-xs text-white">
-                              {memberCount}/{group.maxMembers || (isGroupDuo ? 2 : 50)}
+                              {memberCount}/{group.maxMembers || (isGroupDuo ? 2 : 500)}
                             </span>
                             <div className="flex -space-x-1.5 overflow-hidden">
                               {members.slice(0, 3).map((m) => (

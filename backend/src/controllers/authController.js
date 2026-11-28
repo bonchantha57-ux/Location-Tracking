@@ -12,30 +12,50 @@ function generateToken(user) {
 
 export async function register(req, res) {
   try {
-    const { email, password, displayName, avatar, role } = req.body;
+    const { email, password, confirmPassword, displayName, avatar, role } = req.body;
 
     if (!email || !password || !displayName) {
       return res.status(400).json({ error: 'Email, password and name are required' });
     }
 
-    const existing = await db.getUserByEmail(email);
+    const cleanEmail = String(email).toLowerCase().trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(cleanEmail)) {
+      return res.status(400).json({ error: 'ទម្រង់អ៊ីមែលមិនត្រឹមត្រូវឡើយ (Invalid email address)' });
+    }
+
+    if (String(password).length < 6) {
+      return res.status(400).json({ error: 'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងហោចណាស់ ៦ តួអក្សរ (Password must be at least 6 characters)' });
+    }
+
+    if (confirmPassword && password !== confirmPassword) {
+      return res.status(400).json({ error: 'ពាក្យសម្ងាត់ទាំងពីរមិនត្រូវគ្នាឡើយ (Passwords do not match)' });
+    }
+
+    // Sanitize displayName to prevent HTML/XSS injection
+    const cleanName = String(displayName).replace(/<[^>]*>?/gm, '').trim();
+    if (!cleanName) {
+      return res.status(400).json({ error: 'សូមបញ្ចូលឈ្មោះពេញឱ្យបានត្រឹមត្រូវ' });
+    }
+
+    const existing = await db.getUserByEmail(cleanEmail);
     if (existing) {
-      return res.status(400).json({ error: 'Email is already registered' });
+      return res.status(400).json({ error: 'អ៊ីមែលនេះមានគណនីរួចហើយ (Email is already registered)' });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
     const uid = 'usr_' + Date.now().toString(36) + Math.random().toString(36).substring(2, 6);
 
     const isAdmin = 
-      email.toLowerCase().includes('admin') || 
-      (process.env.ADMIN_EMAIL && email.toLowerCase() === process.env.ADMIN_EMAIL.toLowerCase()) ||
+      cleanEmail.includes('admin') || 
+      (process.env.ADMIN_EMAIL && cleanEmail === process.env.ADMIN_EMAIL.toLowerCase()) ||
       role === 'admin';
 
     const newUser = {
       uid,
-      email: email.toLowerCase(),
+      email: cleanEmail,
       passwordHash: hashedPassword,
-      displayName,
+      displayName: cleanName,
       avatar: avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${uid}`,
       role: isAdmin ? 'admin' : 'user',
       isSharing: true,

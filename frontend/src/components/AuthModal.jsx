@@ -57,7 +57,7 @@ export default function AuthModal({ isOpen, onClose, onAdminLoggedIn, lang = 'km
           setLoading(false);
           return;
         }
-        user = await register(email, password, displayName, selectedAvatar);
+        user = await register(email, password, displayName, selectedAvatar, 'user', confirmPassword);
       } else {
         user = await login(email, password);
       }
@@ -111,23 +111,23 @@ export default function AuthModal({ isOpen, onClose, onAdminLoggedIn, lang = 'km
       {/* Ambient background light sphere */}
       <div className="fixed top-1/3 left-1/2 -translate-x-1/2 w-80 h-80 bg-cyan-500/15 rounded-full blur-[100px] pointer-events-none" />
 
-      {/* Modern Centered Cyber Card with exact mobile 88dvh max-height */}
-      <div className="relative w-full max-w-[430px] my-auto bg-slate-900/95 border border-slate-700/80 rounded-3xl shadow-2xl p-4 sm:p-6 z-10 max-h-[88dvh] flex flex-col overflow-hidden">
+      {/* Modern Centered Cyber Card with exact mobile 92dvh max-height */}
+      <div className="relative w-full max-w-[420px] my-auto bg-slate-900/95 border border-slate-700/80 rounded-3xl shadow-2xl p-4 sm:p-5 z-10 max-h-[92dvh] sm:max-h-[88dvh] flex flex-col overflow-hidden">
         
         {/* Glow Header Accent Line */}
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600" />
 
         {/* Header - Fixed shrink-0 */}
-        <div className="flex items-center justify-between pb-3 border-b border-slate-800 shrink-0">
+        <div className="flex items-center justify-between pb-2.5 border-b border-slate-800 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 shrink-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0">
               <img src="/logo.svg" alt="Map Tracking" className="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(6,182,212,0.4)]" />
             </div>
             <div className="truncate">
-              <h2 className="text-base sm:text-lg font-black text-white tracking-wider leading-tight truncate">
+              <h2 className="text-sm sm:text-base font-black text-white tracking-wider leading-tight truncate">
                 MAP TRACKING
               </h2>
-              <p className="text-[10px] sm:text-[11px] text-slate-400 leading-normal truncate">
+              <p className="text-[10px] text-slate-400 leading-normal truncate">
                 {lang === 'km' ? 'ប្រព័ន្ធតាមដានទីតាំងផ្ទាល់ ពេលវេលាពិត' : 'Live Real-time Location Tracking'}
               </p>
             </div>
@@ -135,21 +135,21 @@ export default function AuthModal({ isOpen, onClose, onAdminLoggedIn, lang = 'km
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-750 text-slate-400 hover:text-white border border-slate-700 transition shrink-0 ml-2"
+            className="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-750 text-slate-400 hover:text-white border border-slate-700 transition shrink-0 ml-2 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Form Body - Scrollable without clipping */}
-        <div className="overflow-y-auto mt-3 pr-1 flex-1 min-h-0 overscroll-contain space-y-3">
+        {/* Form Body - Completely hidden scrollbar with smooth scrolling */}
+        <div className="overflow-y-auto mt-2 pr-0.5 flex-1 min-h-0 overscroll-contain space-y-2.5 no-scrollbar scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {/* One-Click Google Sign In Button */}
           <div>
             <button
               type="button"
               onClick={handleGoogleSignIn}
               disabled={loading}
-              className="w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs sm:text-sm shadow-xl flex items-center justify-center gap-2.5 transition active:scale-[0.98] cursor-pointer border border-slate-200"
+              className="w-full py-2 px-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs sm:text-sm shadow-xl flex items-center justify-center gap-2 transition active:scale-[0.98] cursor-pointer border border-slate-200"
             >
               <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -161,9 +161,9 @@ export default function AuthModal({ isOpen, onClose, onAdminLoggedIn, lang = 'km
             </button>
 
             {/* Divider */}
-            <div className="flex items-center my-3">
+            <div className="flex items-center my-2">
               <div className="flex-1 border-t border-slate-800" />
-              <span className="px-3 text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+              <span className="px-2.5 text-[9px] font-semibold text-slate-500 uppercase tracking-wider">
                 {lang === 'km' ? 'ឬប្រើ Email / Password' : 'or email & password'}
               </span>
               <div className="flex-1 border-t border-slate-800" />
@@ -178,7 +178,7 @@ export default function AuthModal({ isOpen, onClose, onAdminLoggedIn, lang = 'km
                 setIsRegisterMode(false);
                 setErrorMessage('');
               }}
-              className={`flex-1 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 ${
+              className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
                 !isRegisterMode
                   ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md'
                   : 'text-slate-400 hover:text-white'
@@ -194,7 +194,7 @@ export default function AuthModal({ isOpen, onClose, onAdminLoggedIn, lang = 'km
                 setIsRegisterMode(true);
                 setErrorMessage('');
               }}
-              className={`flex-1 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 ${
+              className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
                 isRegisterMode
                   ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md'
                   : 'text-slate-400 hover:text-white'
@@ -206,9 +206,9 @@ export default function AuthModal({ isOpen, onClose, onAdminLoggedIn, lang = 'km
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-3">
+          <form onSubmit={handleSubmit} className="space-y-2.5">
             {errorMessage && (
-              <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-semibold">
+              <div className="p-2 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-semibold">
                 {errorMessage}
               </div>
             )}
@@ -228,7 +228,7 @@ export default function AuthModal({ isOpen, onClose, onAdminLoggedIn, lang = 'km
                       value={displayName}
                       onChange={(e) => setDisplayName(e.target.value)}
                       placeholder={lang === 'km' ? 'ឈ្មោះពេញរបស់អ្នក...' : 'Your full name...'}
-                      className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-950 border border-slate-700/80 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition"
+                      className="w-full pl-9 pr-3 py-1.5 sm:py-2 text-xs sm:text-sm bg-slate-950 border border-slate-700/80 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition"
                     />
                   </div>
                 </div>
@@ -238,13 +238,13 @@ export default function AuthModal({ isOpen, onClose, onAdminLoggedIn, lang = 'km
                   <label className="block text-xs font-bold text-slate-300 mb-1">
                     {t.chooseAvatar}
                   </label>
-                  <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+                  <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                     {PRESET_AVATARS.map((av, idx) => (
                       <button
                         key={idx}
                         type="button"
                         onClick={() => setSelectedAvatar(av)}
-                        className={`relative w-9 h-9 rounded-xl overflow-hidden border-2 transition shrink-0 ${
+                        className={`relative w-8 h-8 rounded-xl overflow-hidden border-2 transition shrink-0 cursor-pointer ${
                           selectedAvatar === av
                             ? 'border-cyan-400 ring-2 ring-cyan-500/30 scale-105'
                             : 'border-slate-700 opacity-60 hover:opacity-100'
@@ -253,7 +253,7 @@ export default function AuthModal({ isOpen, onClose, onAdminLoggedIn, lang = 'km
                         <img src={av} alt="avatar" className="w-full h-full object-cover" />
                         {selectedAvatar === av && (
                           <div className="absolute inset-0 bg-cyan-500/30 flex items-center justify-center">
-                            <Check className="w-3.5 h-3.5 text-white" />
+                            <Check className="w-3 h-3 text-white" />
                           </div>
                         )}
                       </button>
@@ -283,7 +283,7 @@ export default function AuthModal({ isOpen, onClose, onAdminLoggedIn, lang = 'km
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="admin@maptracking.com"
-                  className={`w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-950 border rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none transition ${
+                  className={`w-full pl-9 pr-3 py-1.5 sm:py-2 text-xs sm:text-sm bg-slate-950 border rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none transition ${
                     (email.toLowerCase().includes('admin') || email.toLowerCase().startsWith('admin@'))
                       ? 'border-amber-500/80 focus:border-amber-400 ring-1 ring-amber-500/30'
                       : 'border-slate-700/80 focus:border-cyan-400'
@@ -306,18 +306,20 @@ export default function AuthModal({ isOpen, onClose, onAdminLoggedIn, lang = 'km
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-9 pr-9 py-2 text-xs sm:text-sm bg-slate-950 border border-slate-700/80 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition"
+                  className="w-full pl-9 pr-9 py-1.5 sm:py-2 text-xs sm:text-sm bg-slate-950 border border-slate-700/80 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-2.5 text-slate-500 hover:text-slate-300 transition"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-3 top-2.5 text-slate-500 hover:text-slate-300 transition cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
             </div>
 
+            {/* Confirm Password (in Register mode) */}
             {isRegisterMode && (
               <div>
                 <label className="block text-xs font-bold text-slate-300 mb-1">
@@ -332,25 +334,50 @@ export default function AuthModal({ isOpen, onClose, onAdminLoggedIn, lang = 'km
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-9 pr-9 py-2 text-xs sm:text-sm bg-slate-950 border border-slate-700/80 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition"
+                    className={`w-full pl-9 pr-9 py-1.5 sm:py-2 text-xs sm:text-sm bg-slate-950 border rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none transition ${
+                      confirmPassword
+                        ? (password === confirmPassword 
+                            ? 'border-emerald-500/80 focus:border-emerald-400' 
+                            : 'border-rose-500/80 focus:border-rose-400')
+                        : 'border-slate-700/80 focus:border-cyan-400'
+                    }`}
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
-                    className="absolute right-3 top-2.5 text-slate-500 hover:text-slate-300 transition"
+                    className="absolute right-3 top-2.5 text-slate-500 hover:text-slate-300 transition cursor-pointer"
                   >
                     {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
+
+                {/* Instant password match live feedback */}
+                {confirmPassword && (
+                  <p className={`text-[10px] font-bold mt-1 flex items-center gap-1 animate-fadeIn ${
+                    password === confirmPassword ? 'text-emerald-400' : 'text-rose-400'
+                  }`}>
+                    {password === confirmPassword ? (
+                      <>
+                        <Check className="w-3 h-3 text-emerald-400 shrink-0" />
+                        <span>{lang === 'km' ? '✓ ពាក្យសម្ងាត់ផ្ទៀងផ្ទាត់ត្រឹមត្រូវ' : '✓ Passwords match'}</span>
+                      </>
+                    ) : (
+                      <>
+                        <X className="w-3 h-3 text-rose-400 shrink-0" />
+                        <span>{t.passwordMismatch || (lang === 'km' ? '✗ ពាក្យសម្ងាត់មិនត្រូវគ្នាឡើយ' : '✗ Passwords do not match')}</span>
+                      </>
+                    )}
+                  </p>
+                )}
               </div>
             )}
 
             {/* Submit Action Button */}
             <button
               type="submit"
-              disabled={loading}
-              className="w-full mt-1.5 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/25 border border-cyan-400/30 transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 group"
+              disabled={loading || (isRegisterMode && confirmPassword && password !== confirmPassword)}
+              className="w-full mt-1.5 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/25 border border-cyan-400/30 transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 group disabled:opacity-50"
             >
               <span>
                 {loading 
@@ -363,7 +390,7 @@ export default function AuthModal({ isOpen, onClose, onAdminLoggedIn, lang = 'km
         </div>
 
         {/* Footer switch - Fixed shrink-0 */}
-        <div className="mt-3 pt-2.5 border-t border-slate-800 text-center shrink-0">
+        <div className="mt-2.5 pt-2 border-t border-slate-800 text-center shrink-0">
           <p className="text-xs text-slate-400">
             {isRegisterMode 
               ? (lang === 'km' ? 'មានគណនីរួចហើយ? ' : 'Already have an account? ')
@@ -374,7 +401,7 @@ export default function AuthModal({ isOpen, onClose, onAdminLoggedIn, lang = 'km
                 setIsRegisterMode(!isRegisterMode);
                 setErrorMessage('');
               }}
-              className="text-cyan-400 hover:text-cyan-300 font-bold transition ml-1"
+              className="text-cyan-400 hover:text-cyan-300 font-bold transition ml-1 cursor-pointer"
             >
               {isRegisterMode ? t.login : t.register}
             </button>

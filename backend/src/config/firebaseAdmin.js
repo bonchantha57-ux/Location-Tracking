@@ -366,7 +366,7 @@ export const db = {
       creatorName,
       createdAt: Date.now(),
       type: isDuo ? 'duo' : (options.type || 'group'),
-      maxMembers: isDuo ? 2 : (options.maxMembers || 50),
+      maxMembers: isDuo ? 2 : (options.maxMembers || 500),
       members: {
         [creatorUid]: memberEntry
       },
@@ -437,14 +437,14 @@ export const db = {
         avatar: userAvatar
       }, {
         type: isDuo ? 'duo' : 'group',
-        maxMembers: isDuo ? 2 : 50
+        maxMembers: isDuo ? 2 : 500
       });
       return group;
     }
 
     const memberUids = Object.keys(group.members || {});
     const isAlreadyMember = memberUids.includes(userUid);
-    const maxMembers = group.maxMembers || (group.type === 'duo' ? 2 : null);
+    const maxMembers = group.maxMembers || (group.type === 'duo' ? 2 : 500);
 
     if (!isAlreadyMember && maxMembers && memberUids.length >= maxMembers) {
       const err = new Error(

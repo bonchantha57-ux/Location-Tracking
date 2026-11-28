@@ -521,8 +521,8 @@ export default function MapView({ selectedUserId, onSelectUser, lang = 'km' }) {
         </button>
       </div>
 
-      {/* Floating Map Layer Selector & Trail Toggle (Top Left) */}
-      <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 flex items-center gap-2">
+      {/* Floating Map Layer Selector & Trail Toggle (Top Left - Shifted on mobile to never overlap with top Group Banner) */}
+      <div className="absolute top-14 left-3 sm:top-3 sm:left-4 z-20 flex items-center gap-2">
         {/* Layer Selector */}
         <div className="relative">
           <button

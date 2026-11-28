@@ -138,7 +138,7 @@ export async function createGroupHandler(req, res) {
       user,
       {
         type: isDuo ? 'duo' : 'group',
-        maxMembers: isDuo ? 2 : (maxMembers || 50)
+        maxMembers: isDuo ? 2 : (Number(maxMembers) || 500)
       }
     );
     return res.status(201).json({ success: true, group });

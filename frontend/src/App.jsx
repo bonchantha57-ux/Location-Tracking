@@ -131,7 +131,7 @@ function MainApp() {
                   ? 'bg-pink-950/90 text-pink-300 border-pink-500/40' 
                   : 'bg-slate-950 text-cyan-300 border-slate-700'
               }`}>
-                {currentGroup.groupId} ({membersCount}/{currentGroup.maxMembers || (isDuo ? 2 : 50)})
+                {currentGroup.groupId} ({membersCount}/{currentGroup.maxMembers || (isDuo ? 2 : 500)})
               </span>
               {userGroups.length > 1 && (
                 <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 font-bold border border-cyan-500/40 shrink-0">
@@ -168,30 +168,24 @@ function MainApp() {
           t={t}
         />
 
-        {/* Mobile Floating Group/Share Button (Bottom Center, safely positioned without cutoff) */}
-        <div className="sm:hidden absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 pointer-events-auto mb-[env(safe-area-inset-bottom,0px)]">
-          <button
-            onClick={() => {
-              if (currentUser) {
-                setIsShareOpen(true);
-              } else {
-                setIsAuthOpen(true);
-              }
-            }}
-            className={`flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-white font-black text-xs shadow-2xl active:scale-95 transition whitespace-nowrap cursor-pointer border backdrop-blur-xl ${
-              isDuo && currentUser
-                ? 'bg-gradient-to-r from-pink-500 via-rose-600 to-indigo-600 border-pink-400/50 shadow-pink-500/40'
-                : 'bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 border-cyan-400/50 shadow-cyan-500/40'
-            }`}
-          >
-            {isDuo && currentUser ? <Heart className="w-3.5 h-3.5 text-white animate-bounce" /> : <Users className="w-3.5 h-3.5" />}
-            <span className="truncate max-w-[130px]">
-              {currentUser && currentGroup 
-                ? `${currentGroup.groupId} (${membersCount}/${currentGroup.maxMembers || (isDuo ? 2 : 50)})` 
-                : (lang === 'km' ? 'ចែករំលែកទីតាំង' : 'Share Location')}
-            </span>
-          </button>
-        </div>
+        {/* Mobile Floating Group/Share Button (Bottom Center) - Only show when NOT in a group to prevent duplicate pills and crowding */}
+        {!currentGroup && (
+          <div className="sm:hidden absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 pointer-events-auto mb-[env(safe-area-inset-bottom,0px)]">
+            <button
+              onClick={() => {
+                if (currentUser) {
+                  setIsShareOpen(true);
+                } else {
+                  setIsAuthOpen(true);
+                }
+              }}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl text-white font-black text-xs shadow-2xl active:scale-95 transition whitespace-nowrap cursor-pointer border border-cyan-400/50 shadow-cyan-500/40 bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 backdrop-blur-xl"
+            >
+              <Users className="w-3.5 h-3.5" />
+              <span>{lang === 'km' ? 'ចែករំលែកទីតាំង' : 'Share Location'}</span>
+            </button>
+          </div>
+        )}
 
         {/* Admin Dashboard Overlay */}
         {isAdminView && (

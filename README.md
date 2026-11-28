@@ -1,6 +1,6 @@
 # 🛰️ MAP TRACKING - Real-time GPS Geolocation & Group Movement Trails Platform
 
-ប្រព័ន្ធតាមដាន និងចែករំលែកទីតាំងផ្ទាល់ក្នុងពេលជាក់ស្តែង (**Real-time Live Location Tracking**) ជាមួយមុខងារ **កត់ត្រាដានផ្លូវធ្វើដំណើរ (Movement Breadcrumb Trails)**, **Duo ២នាក់ (QR Code Scan)**, និង **Group Tracking** បង្កើតឡើងដោយប្រើប្រាស់ **Professional Fullstack Architecture** (React + Leaflet + Tailwind CSS + Node.js/Express + Socket.IO + Firebase Firestore) ដែលមានសុវត្ថិភាពខ្ពស់ និងរចនាឡើង 100% Mobile Responsive ទាំងលើ iOS (iPhone) និង Android។
+ប្រព័ន្ធតាមដាន និងចែករំលែកទីតាំងផ្ទាល់ក្នុងពេលជាក់ស្តែង (**Real-time Live Location Tracking**) ជាមួយមុខងារ **កត់ត្រាដានផ្លូវធ្វើដំណើរ (Movement Breadcrumb Trails)**, **Duo ២នាក់ (QR Code Scan)**, និង **Group Tracking (គាំទ្ររហូតដល់ ៥០០នាក់)** បង្កើតឡើងដោយប្រើប្រាស់ **Professional Fullstack Architecture** (React + Leaflet + Tailwind CSS + Node.js/Express + Socket.IO + Firebase Firestore) ដែលមានសុវត្ថិភាពខ្ពស់បំផុត និងរចនាឡើង 100% Mobile Responsive ទាំងលើ iOS (iPhone) និង Android។
 
 ---
 
@@ -14,6 +14,8 @@
 * **FR-1.3 (Clean & Instant Logout):** ពេល User ចុច Logout ប្រព័ន្ធនឹងសម្អាត JWT, គណនី, ទិន្នន័យ Group, Trails និងបិទ Socket Connection ភ្លាមៗ ១០០% ដោយមិនបាច់ Refresh ឡើយ។
 * **FR-1.4 (User Profile Customization):** User អាចកែប្រែ Display Name និងរូបតំណាង Avatar របស់ខ្លួនបានតាមចិត្តគ្រប់ពេលវេលា។
 * **FR-1.5 (Real-time Display Name on Map Marker):** បង្ហាញឈ្មោះគណនីរបស់ User និងមិត្តភក្តិដោយផ្ទាល់នៅលើ Marker ផែនទី ដើម្បីងាយស្រួលសម្គាល់ថាអ្នកណាជានរណា។
+* **FR-1.6 (Double Password Verification with Live Feedback):** ផ្ទាំងចុះឈ្មោះមានប្រអប់បញ្ចូលពាក្យសម្ងាត់ ២ដង (Password & Confirm Password) ជាមួយប្រព័ន្ធផ្ទៀងផ្ទាត់ភ្លាមៗ (Live Real-time Check) ដោយបង្ហាញសញ្ញាគ្រីសពណ៌បៃតង `✓` ពេលត្រូវគ្នា និងសញ្ញាខ្វែងពណ៌ក្រហម `✗` ពេលមិនត្រូវគ្នា ព្រមទាំងមានប៊ូតុងបើក/បិទមើលលេខសម្ងាត់ (Eye Toggle) ទាំងសងខាង។
+* **FR-1.7 (Zero-Scrollbar Sleek Modal):** ផ្ទាំង Login/Register ត្រូវបានរចនាយ៉ាងស្អាតគ្មានរបារ Scrollbar សក្រាស់រញ៉េរញ៉ៃ (100% Scrollbar-Free UI) ដោយគ្រប់ Element ទាំងអស់រាប់តាំងពី Input រហូតដល់ប៊ូតុង Submit បង្ហាញយ៉ាងពេញលេញ និងងាយស្រួលចុចលើគ្រប់ទំហំអេក្រង់ទូរស័ព្ទ។
 
 #### 📍 FR-2: ការតាមដានទីតាំង និងដានផ្លូវធ្វើដំណើរ (Real-time Live GPS & Movement Trails)
 * **FR-2.1 (Live Geolocation Stream):** ផ្សាយផ្ទាល់កូអរដោនេ GPS តាមរយៈ WebSockets (Socket.IO) ជាមួយរយៈកម្ពស់ (Altitude), ទិសដៅ (Heading), ល្បឿន (Speed) និងកម្រិតជាក់លាក់ (Accuracy) ក្នុងកម្រិត Sub-second (< 200ms)។
@@ -25,7 +27,7 @@
 #### 👥 FR-3: ការគ្រប់គ្រងបន្ទប់ និងការការពារភាពឯកជន (Room Management & Privacy Isolation)
 * **FR-3.1 (Auto-generated Unique Room IDs):** ប្រព័ន្ធបង្កើត Room ID និង Duo ID ដោយស្វ័យប្រវត្ត (ឧ. `GP-8492`, `DUO-1934`) ដើម្បីធានាថាមិនមានការវាយ ID ជាន់គ្នា ឬស្ទួនគ្នាឡើយ។
 * **FR-3.2 (2-Person Duo Mode):** បន្ទប់ឯកជន ២នាក់ កម្រិតអតិបរមា ២នាក់ ជាមួយ QR Code Scan និង Invite Link ចុចចូលភ្លាមៗ។
-* **FR-3.3 (Multi-member Group Mode):** បន្ទប់ក្រុមធំៗសម្រាប់គ្រួសារ ឬក្រុមការងារ (រហូតដល់ ៥០នាក់)។
+* **FR-3.3 (High-Capacity Group Mode - 50 ដល់ 500នាក់):** បន្ទប់ក្រុមគាំទ្រការផ្ទុកសមាជិកយ៉ាងច្រើន **ចាប់ពី ៥០ នាក់ រហូតដល់ ៥០០ នាក់ ក្នុងមួយបន្ទប់** ដោយដំណើរការយ៉ាងរលូនជាមួយបច្ចេកវិទ្យា DOM Marker Recycling & Throttled Broadcasts។
 * **FR-3.4 (Multi-Group Switching):** សមាជិកអាចចូលរួមច្រើនក្រុមក្នុងពេលតែមួយ ហើយអាចចុចប្តូរមើលទីតាំងសមាជិកតាមក្រុមនីមួយៗលើផែនទីបានយ៉ាងងាយស្រួល។
 * **FR-3.5 (Group Owner Kick/Remove):** អ្នកបង្កើតបន្ទប់ (Room Owner) មានសិទ្ធិដក (Kick/Remove) សមាជិកណាម្នាក់ចេញពីក្រុមបានភ្លាមៗ។
 * **FR-3.6 (Strict Group Isolation / Privacy Guarantee):** User ធម្មតាអាចមើលឃើញទីតាំងតែសមាជិកដែលស្ថិតក្នុងក្រុមតែមួយជាមួយគ្នាប៉ុណ្ណោះ ដាច់ខាតមិនអាចមើលឃើញ User ដទៃដែលមិនបានចែករំលែក ឬមិនស្ថិតក្នុងក្រុមឡើយ។
@@ -40,19 +42,24 @@
 #### 🎨 FR-5: ទំនុកចិត្ត និងបទពិសោធន៍អ្នកប្រើប្រាស់ (Reliability & UX)
 * **FR-5.1 (React ErrorBoundary):** ការពារ និងទប់ស្កាត់កុំឱ្យកើតមានផ្ទាំងខៀវងងឹត ឬ Blank Screen ដោយមានផ្ទាំងជូនដំណឹង និងប៊ូតុង Reload/Reset កម្មវិធីយ៉ាងច្បាស់លាស់។
 * **FR-5.2 (Custom Brand Vector Logo):** ឡូហ្គោផែនទីផ្កាយរណបទំនើប (Cyan & Blue Glow Vector) ទាំងលើ Navbar, Modal និង Favicon។
-* **FR-5.3 (100% Mobile Responsive):** រចនាឡើងការពារកុំឱ្យបាត់បង់ប៊ូតុង ឬកាត់ផ្នែកខាងក្រោម (Zero Cutoff ជាមួយ `100dvh` និង iOS Safe Area Insets)។
-* **FR-5.4 (Bilingual Khmer/English):** គាំទ្រទាំងស្រុងជាភាសាខ្មែរ (Default) និងភាសាអង់គ្លេស។
+* **FR-5.3 (Zero-Overlap Responsive HUD):** រៀបចំទីតាំងប៊ូតុងលើអេក្រង់ទូរស័ព្ទឱ្យមានរបៀបរៀបរយបំផុត៖ ប៊ូតុង Group នៅផ្នែកកណ្តាលខាងលើ (`top-3`), ប៊ូតុង Map Layers និង Trails Indicator (`26 ចំណុច`) ស្ថិតនៅខាងឆ្វេង (`top-14 left-3`), និងចំនួនអ្នក Online នៅខាងស្តាំ (`top-3 right-3`) **ដោយគ្មានការជាន់គ្នា ឬបាំងគ្នាឡើយ**។
+* **FR-5.4 (100% Mobile Responsive):** រចនាឡើងការពារកុំឱ្យបាត់បង់ប៊ូតុង ឬកាត់ផ្នែកខាងក្រោម (Zero Cutoff ជាមួយ `100dvh` និង iOS Safe Area Insets)។
+* **FR-5.5 (Bilingual Khmer/English):** គាំទ្រទាំងស្រុងជាភាសាខ្មែរ (Default) និងភាសាអង់គ្លេស។
 
 ---
 
-### ២. តម្រូវការមិនមែនមុខងារ (Non-Functional Requirements - NFR)
+### ២. តម្រូវការមិនមែនមុខងារ (Non-Functional Requirements - NFR) & ប្រព័ន្ធសុវត្ថិភាពដែលបានបន្ថែម
 
-| ប្រភេទតម្រូវការ | កម្រិតស្តង់ដារ | ការពិពណ៌នាលម្អិត |
+| ប្រភេទតម្រូវការ | កម្រិតស្តង់ដារ | ការពិពណ៌នាលម្អិតនៃមុខងារសុវត្ថិភាព |
 | :--- | :--- | :--- |
-| **NFR-1: សុវត្ថិភាព (Security)** | HTTPS & Data Protection | GPS / HTML5 Geolocation API **ទាមទារដាច់ខាតនូវ HTTPS (SSL)**។ ពាក្យសម្ងាត់ត្រូវបាន Hash ដោយ `bcryptjs` (Salt Rounds 10) និងការពារ REST API ដោយ JSON Web Token (`jwt`)។ |
-| **NFR-2: ល្បឿន និងប្រសិទ្ធភាព (Performance)** | Latency < 200ms | ផ្សាយផ្ទាល់ទីតាំងតាម WebSocket (Socket.IO Binary Protocol) ដែលមានល្បឿនលឿន និងស៊ី Bandwidth តិចបំផុត។ គណនាចម្ងាយដោយរូបមន្ត Haversine Formula។ |
-| **NFR-3: ភាពអាចជឿជាក់បាន (Reliability)** | 99.9% Uptime & Fallback | មានប្រព័ន្ធ React `ErrorBoundary`, Graceful Error Handling, និង Reconnect ស្វ័យប្រវត្តពេលដាច់អ៊ីនធឺណិត។ |
-| **NFR-4: ភាពងាយស្រួលប្រើប្រាស់ (Usability)** | 100% Mobile Friendly | Font អក្សរខ្មែរស្រស់ស្អាត (Kantumruy Pro) និង Plus Jakarta Sans, មិនបាំង Home Bar លើ iPhone, មិនបាច់ដំឡើង App ពី App Store/Play Store (Web App ដំណើរការភ្លាមៗ)។ |
+| **NFR-1.1: Brute-Force Rate Limiting** | 20 req/min Max | បន្ថែម `authRateLimiter` Middleware ការពារការ Hack Password និង Bot Brute-Force លើ `/api/auth/login` និង `/api/auth/register`។ |
+| **NFR-1.2: HTTP Security Headers** | OWASP Top 10 | បន្ថែម Headers សុវត្ថិភាពខ្ពស់រួមមាន `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `X-XSS-Protection: 1`, `Strict-Transport-Security`, និង `Referrer-Policy`។ |
+| **NFR-1.3: Input Sanitization & XSS Guard** | Strict Regex & Clean | ត្រួតពិនិត្យ Email Format តាម Regex, ច្រោះចោល Tag HTML/Script លើ `displayName` ការពារ Stored XSS, និងតម្រូវឱ្យ Password យ៉ាងតិច ៦ តួអក្សរ។ |
+| **NFR-1.4: Password Hashing & Encryption** | bcryptjs (Salt 10) | ពាក្យសម្ងាត់ត្រូវបាន Hash តាមស្តង់ដារ `bcryptjs` មុនពេលរក្សាទុកក្នុង Database និងប្រើប្រាស់ JWT Bearer Token Guard លើគ្រប់ Protected Routes។ |
+| **NFR-1.5: Room Access Authorization** | Group Owner Guard | មានតែ Admin ឬអ្នកបង្កើតក្រុម (Creator/Owner) តែប៉ុណ្ណោះដែលមានសិទ្ធិ Remove/Kick សមាជិកចេញពីបន្ទប់។ |
+| **NFR-2: Performance & Scalability** | Latency < 200ms | គាំទ្របន្ទប់រហូតដល់ **៥០០ នាក់** ជាមួយ WebSocket Bi-directional binary stream និងក្បួនដោះស្រាយ Haversine Formula រហ័សបំផុត។ |
+| **NFR-3: ភាពអាចជឿជាក់បាន (Reliability)** | 99.9% Cloud Uptime | បំពាក់ React `ErrorBoundary` ទប់ស្កាត់ Blank Screen និងមាន Fallback ស្វ័យប្រវត្តពេល Server Cold Start ឬ Network ដាច់។ |
+| **NFR-4: ភាពងាយស្រួលប្រើប្រាស់ (Usability)** | 100% Mobile Friendly | គ្មាន Scrollbar រញ៉េរញ៉ៃ (Scrollbar-none), ពុម្ពអក្សរខ្មែរស្រស់ស្អាត (Kantumruy Pro), និងមិនបាំង Home Bar លើ iPhone។ |
 
 ---
 
@@ -95,17 +102,18 @@ Maptrackking/
 │    │    │    └── firebaseAdmin.js   # Firebase Admin SDK & Trails Persistence
 │    │    ├── controllers/
 │    │    │    ├── authController.js     # Register, Login (JWT + bcryptjs)
-│    │    │    ├── locationController.js # Room Tracking & Trails API
+│    │    │    ├── locationController.js # Room Tracking (Up to 500 members) & Trails API
 │    │    │    └── adminController.js    # Admin stats & God-view
 │    │    ├── middleware/
-│    │    │    └── authMiddleware.js     # JWT Verification Guard
+│    │    │    ├── authMiddleware.js     # JWT Verification & Role Guard
+│    │    │    └── rateLimiter.js        # Brute-force Prevention Middleware
 │    │    ├── routes/
-│    │    │    ├── authRoutes.js         # /api/auth/*
+│    │    │    ├── authRoutes.js         # /api/auth/* (Rate Limited)
 │    │    │    ├── locationRoutes.js     # /api/location/*
-│    │    │    └── adminRoutes.js        # /api/admin/*
+│    │    │    └── adminRoutes.js        # /api/admin/* (Admin Token Guarded)
 │    │    ├── sockets/
 │    │    │    └── locationSocket.js     # WebSocket Realtime Stream & Trail Sync
-│    │    └── server.js                  # Express Entry Point (0.0.0.0 Support)
+│    │    └── server.js                  # Express Entry Point (0.0.0.0 & Security Headers)
 │    ├── .env                         # Backend Environment Variables
 │    ├── .env.example
 │    └── package.json
@@ -120,11 +128,11 @@ Maptrackking/
 │    │    │    └── TrackingContext.jsx# Live GPS, Trails, Duo & Rooms Manager
 │    │    ├── components/
 │    │    │    ├── ErrorBoundary.jsx  # React Error Boundary Safeguard
-│    │    │    ├── MapView.jsx        # Leaflet, Markers, Glow Polylines & Trails
+│    │    │    ├── MapView.jsx        # Leaflet, Markers, Glow Polylines, Non-overlapping HUD
 │    │    │    ├── Navbar.jsx         # Header responsive with status indicators
-│    │    │    ├── AuthModal.jsx      # Glassmorphic Login/Register & Google Auth
+│    │    │    ├── AuthModal.jsx      # Scrollbar-Free Glassmorphic Login/Register & Live Password Feedback
 │    │    │    ├── ProfileModal.jsx   # Profile Name & Avatar Customizer
-│    │    │    ├── ShareModal.jsx     # Duo QR Code Generator & Room Invites
+│    │    │    ├── ShareModal.jsx     # Duo QR Code Generator & 500-Member Room Invites
 │    │    │    ├── ActiveTrackersPanel.jsx # Friends list, distance, & trail buttons
 │    │    │    ├── HUDControls.jsx    # Telemetry HUD (Speed, Alt, Heading, Trails)
 │    │    │    └── AdminDashboard.jsx # Admin management interface
@@ -247,13 +255,13 @@ npm run dev
 ## 📡 ឯកសារយោង API & WebSocket Events
 
 ### REST API Endpoints
-* `POST /api/auth/register` - ចុះឈ្មោះគណនីថ្មី
-* `POST /api/auth/login` - ចូលប្រើប្រាស់គណនី (ទទួលបាន JWT Token)
+* `POST /api/auth/register` - ចុះឈ្មោះគណនីថ្មី (Rate Limited & Password Match Guard)
+* `POST /api/auth/login` - ចូលប្រើប្រាស់គណនី (ទទួលបាន JWT Token, Rate Limited)
 * `POST /api/auth/firebase-login` - Sync គណនី Google Firebase ជាមួយ Backend
 * `PUT /api/auth/profile` - កែប្រែព័ត៌មាន Display Name និង Avatar
 * `GET /api/location/group/:groupId` - មើលព័ត៌មានបន្ទប់ និងសមាជិក
 * `GET /api/location/group/:groupId/trails` - ទាញយកទិន្នន័យដានផ្លូវធ្វើដំណើរទាំងអស់ក្នុងបន្ទប់
-* `DELETE /api/location/group/:groupId/members/:memberUid` - Kick / Remove សមាជិកចេញពីបន្ទប់
+* `DELETE /api/location/group/:groupId/members/:memberUid` - Kick / Remove សមាជិកចេញពីបន្ទប់ (Owner Only)
 * `GET /api/admin/stats` - ស្ថិតិទូទៅ User Online & Total Users
 * `GET /api/admin/users` - ទាញយកបញ្ជី User ទាំងអស់ក្នុង Database
 * `POST /api/admin/users` - Admin បង្កើតគណនី User ថ្មី
@@ -263,7 +271,7 @@ npm run dev
 ### WebSocket Real-time Events
 * `send_location` (Client ➔ Server): ផ្ញើកូអរដោនេ (lat, lng, speed, heading, altitude)
 * `group_location_update` (Server ➔ Client): ចែករំលែកទីតាំងផ្ទាល់ទៅកាន់សមាជិកក្នុងបន្ទប់
-* `join_group` (Client ➔ Server): ចូលរួមបន្ទប់ Group ឬ Duo
+* `join_group` (Client ➔ Server): ចូលរួមបន្ទប់ Group (រហូតដល់ ៥០០នាក់) ឬ Duo
 * `leave_group` (Client ➔ Server): ចាកចេញពីបន្ទប់ Group ឬ Duo
 * `group_trails_sync` (Server ➔ Client): ផ្តល់ទិន្នន័យដានផ្លូវចាស់ៗទាំងអស់ជូនសមាជិកដែលទើបចូល
 * `group_trail_point` (Server ➔ Client): បញ្ជូនចំណុចដានផ្លូវថ្មីមួយៗ Real-time ទៅកាន់សមាជិកទាំងអស់

@@ -130,7 +130,7 @@ export default function ShareModal({ isOpen, onClose, onOpenAuth, lang = 'km', t
     try {
       await createGroup(newGroupName.trim(), autoGroupId, {
         type: 'group',
-        maxMembers: 50
+        maxMembers: 500
       });
       setNewGroupName('');
       setAutoGroupId(generateRandomSafeId('GP-'));
@@ -380,7 +380,7 @@ export default function ShareModal({ isOpen, onClose, onOpenAuth, lang = 'km', t
                             </span>
 
                             <span className="text-[10px] sm:text-[11px] font-mono font-bold text-slate-300">
-                              {membersCount}/{currentGroup.maxMembers || (isDuo ? 2 : 50)} នាក់
+                              {membersCount}/{currentGroup.maxMembers || (isDuo ? 2 : 500)} នាក់
                             </span>
                           </div>
 

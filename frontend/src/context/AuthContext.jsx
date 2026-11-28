@@ -115,7 +115,7 @@ export function AuthProvider({ children }) {
   };
 
   // Register with Email & Password
-  const register = async (email, password, displayName, avatar, role = 'user') => {
+  const register = async (email, password, displayName, avatar, role = 'user', confirmPassword = '') => {
     setAuthError(null);
     const cleanEmail = email.toLowerCase().trim();
     const assignedRole = (cleanEmail.includes('admin') || cleanEmail.startsWith('admin@')) ? 'admin' : role;
@@ -131,6 +131,7 @@ export function AuthProvider({ children }) {
       const data = await api.register({
         email: cleanEmail,
         password,
+        confirmPassword: confirmPassword || password,
         displayName,
         avatar,
         role: assignedRole
